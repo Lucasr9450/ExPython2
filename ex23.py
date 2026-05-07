@@ -1,10 +1,20 @@
 alunos = []
+alunoMaior ={
+        "nome": "nome",
+        "idade": 0,
+        "nota": 0.0
+    }
+alunoMenor ={
+        "nome": "nome",
+        "idade": 0,
+        "nota": 0.0
+    }
 i = 0
 notatot = 0
 apr = 0
 rec = 0
 rep = 0
-maior = 0
+maior = -1
 menor = 11
 
 def classificar_aluno(nota):
@@ -13,7 +23,7 @@ def classificar_aluno(nota):
     elif nota >= 5 and nota < 7:
         return "de recuperação"
     else:
-        return "reprovado"
+        return "reprovado(a)"
         
 def calc_media(notatot, i):
     return notatot/i
@@ -45,18 +55,28 @@ while True:
         "idade": idade,
         "nota": nota
     }
+    
     alunos.append(aluno)
     
     i += 1
     notatot += nota
     if nota > maior:
         maior = nota
+        alunoMaior = aluno
+        
     if nota < menor:
         menor = nota
-    
-    continuar = input("Deseja adicionar mais alunos? (S/N)")
+        alunoMenor = aluno
+        
+    while True:
+        continuar = input("Deseja adicionar mais alunos? (S/N)")
+        if continuar.lower() != "s" and continuar.lower() != "n":
+            print("Digite apenas S ou N")
+        else:
+            break
     if continuar.lower() == "n":
         break
+    
 
 media = calc_media(notatot, i)
 
@@ -70,7 +90,7 @@ for aluno in alunos:
     else:
         rep += 1
         
-print(f"A turma está com uma média de {media}")
+print(f"A turma está com uma média de {media:.2f}")
 print(f"A qtd de alunos aprovados foi {apr} \nA qtd de alunos em recuperação foi {rec} \nA qtd de alunos reprovados foi {rep}")
-print(f"O aluno com a maior nota foi: {aluno["nome"]} com a nota {maior}")
-print(f"O aluno com a menor nota foi: {aluno["nome"]} com a nota {menor}")
+print(f"O aluno com a maior nota foi: {alunoMaior["nome"]} com a nota {maior}")
+print(f"O aluno com a menor nota foi: {alunoMenor["nome"]} com a nota {menor}")
